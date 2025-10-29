@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medicine Recommendation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <!-- Logo at the top-left corner -->
+            <div class="logo">
+                <img class="myimg" src="{{ url_for('static', filename='img1.png') }}" alt="">
+            </div>
+
+            <a class="navbar-brand" href="#"> Medicine Recommendation System</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/overview">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/faq">FAQ's</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search" onsubmit="highlightContent(); return false;">
+                    <input id="searchInput" class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+function highlightContent() {
+    let input = document.getElementById('searchInput').value.trim();
+    if (!input) return;
+
+    // Remove previous highlights
+    let prevHighlights = document.querySelectorAll('span.highlight');
+    prevHighlights.forEach(span => {
+        span.replaceWith(document.createTextNode(span.textContent));
+    });
+
+    // Escape regex special chars
+    let escapedInput = input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let regex = new RegExp(escapedInput, 'gi');
+
+    // Walk through all text nodes in the body
+    function walk(node) {
+        if (node.nodeType === 3) { // Text node
+            let match = node.data.match(regex);
+            if (match) {
+                let span = document.createElement('span');
+                span.className = 'highlight';
+                let replaced = node.data.replace(regex, '<span class="highlight">$&</span>');
+                
+                // Replace with new HTML
+                let temp = document.createElement('span');
+                temp.innerHTML = replaced;
+                node.replaceWith(...Array.from(temp.childNodes));
+            }
+        } else if (node.nodeType === 1 && node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE') {
+            node.childNodes.forEach(walk);
+        }
+    }
+
+    walk(document.body);
+}
+</script>
+</body>
+</html>

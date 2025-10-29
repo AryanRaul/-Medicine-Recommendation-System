@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medicine Recommendation System- Overview</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+
+  <body>
+    {% include 'navbar.html' %}
+
+  <div class="containers">
+        <h3>Project Overview</h3>
+        <hr>
+
+        <h2 class="section-title">Introduction</h2>
+        <p>Welcome to the Medicine Recommendation System, a platform that leverages machine learning to assist users in predicting potential health concerns based on their reported symptoms. The project combines AI technology, healthcare expertise, and intuitive design to empower users with actionable health insights.</p>
+
+        <h2 class="section-title">Problem Statement</h2>
+        <p>The challenge in modern healthcare is timely diagnosis and access to reliable health information. Many users struggle to understand symptoms and the diseases they may indicate. This project aims to bridge that gap by providing accurate predictions, preventive recommendations, and educational resources.</p>
+
+        <h2 class="section-title">Model & Methodology</h2>
+        <p>The platform uses an ensemble machine learning model combining SVC, Random Forest, and Gradient Boosting classifiers. Symptoms are encoded into binary feature vectors, cleaned using fuzzy matching, and fed to the model for prediction. The system outputs the most probable disease along with a probability score, recommended precautions, medications, diet, and wellness tips.</p>
+
+        <h2 class="section-title">Key Features</h2>
+        <ul>
+            <li>Accurate disease prediction from user-reported symptoms.</li>
+            <li>Probability score for the predicted disease.</li>
+            <li>Detailed precautions, medications, diet, and wellness tips guidance.</li>
+            <li>Interactive and user-friendly interface.</li>
+        </ul>
+
+        <h2 class="section-title">Results & Benefits</h2>
+        <p>Users receive actionable insights that help in early detection and prevention of diseases. The system’s performance has been evaluated using a comprehensive symptom dataset, ensuring reliability and accuracy. By combining AI and healthcare knowledge, the platform supports informed decision-making and encourages proactive health management.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+  </body>
+</html>

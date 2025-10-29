@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medicine Recommendation System- FAQ's</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    {% include 'navbar.html' %}
+
+    <div class="faq_container">
+    <h2>Frequently Asked Questions (FAQ)</h2>
+    <hr>
+    <div class="faq_item">
+        <button class="faq_question">1. What is this platform for?</button>
+        <div class="faq_answer">
+            <p>This website helps users identify potential illnesses based on the symptoms they report. It also provides information on disease description, precautions, medications, diet, and wellness guidance.</p>
+        </div>
+    </div>
+    
+    <div class="faq_item">
+        <button class="faq_question">2. How does the symptom checker work?</button>
+        <div class="faq_answer">
+            <p>The system uses a machine learning model trained on symptom and disease datasets. When you enter symptoms, the model predicts the most likely disease along with its probability.</p>
+        </div>
+    </div>
+    
+    <div class="faq_item">
+        <button class="faq_question">3. Can I rely solely on this tool instead of visiting a doctor?</button>
+        <div class="faq_answer">
+            <p>No. The tool is meant for informational purposes only. Always consult a qualified healthcare professional for diagnosis and treatment.</p>
+        </div>
+    </div>
+    
+    <div class="faq_item">
+        <button class="faq_question">4. How should I enter my symptoms?</button>
+        <div class="faq_answer">
+            <p>You can type your symptoms as a comma-separated list. The system uses fuzzy matching, so minor spelling differences are usually handled automatically.</p>
+        </div>
+    </div>
+
+    <div class="faq_item">
+        <button class="faq_question">5. Why did the system not recognize some of my symptoms?</button>
+        <div class="faq_answer">
+            <p>Some rare or misspelled symptoms may not match the database. Make sure to use commonly reported symptom names.</p>
+        </div>
+    </div>
+
+    <div class="faq_item">
+        <button class="faq_question">6. What does the probability score mean?</button>
+        <div class="faq_answer">
+            <p>The probability represents the model’s confidence in its prediction. A higher percentage indicates greater confidence that the predicted disease matches your symptoms.</p>
+        </div>
+    </div>
+
+    <div class="faq_item">
+        <button class="faq_question">7. Why are some precautions, medications, or diet suggestions missing?</button>
+        <div class="faq_answer">
+            <p>The database may not have complete information for all diseases. We are constantly updating it to improve coverage.</p>
+        </div>
+    </div>
+
+    <div class="faq_item">
+        <button class="faq_question">8. Can I see multiple possible diseases for my symptoms?</button>
+        <div class="faq_answer">
+            <p>Currently, the system shows the disease with the highest probability. Future versions may include multiple potential diseases with their probabilities.</p>
+        </div>
+    </div>
+
+    <div class="faq_item">
+        <button class="faq_question">9. Is my data stored or shared?</button>
+        <div class="faq_answer">
+            <p>Your input is only used to generate predictions and is stored temporarily in the session. It is not shared or permanently saved.</p>
+        </div>
+    </div>
+
+    <div class="faq_item">
+        <button class="faq_question">10. What should I do if the predictions seem incorrect?</button>
+        <div class="faq_answer">
+            <p>Machine learning predictions are based on existing data and may not capture all cases. Use the results as guidance, and consult a doctor for confirmation.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+const faqs = document.querySelectorAll('.faq_question');
+faqs.forEach(faq => {
+    faq.addEventListener('click', () => {
+        const answer = faq.nextElementSibling;
+        answer.style.display = (answer.style.display === 'block') ? 'none' : 'block';
+    });
+});
+</script>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+  </body>
+</html>
